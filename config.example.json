@@ -1,0 +1,28 @@
+{
+  "input": {
+    "source_type": "microphone",
+    "input_device_index": null,
+    "audio_file": "",
+    "loop_audio_file": false,
+    "sample_rate": 48000,
+    "block_size": 480,
+    "channels": 1
+  },
+  "output": {
+    "output_device_index": null,
+    "enable_monitor": true
+  },
+  "model": {
+    "model_name": "none",
+    "model_path": "",
+    "device": "cpu",
+    "strength": 75
+  },
+  "voice_isolation": {
+    "enabled": false,
+    "high_threshold": 65,
+    "low_threshold": 45,
+    "non_target_gain": 18,
+    "smoothing": 16
+  }
+}

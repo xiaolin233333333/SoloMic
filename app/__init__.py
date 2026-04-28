@@ -1,0 +1,1 @@
+"""SoloMic application package."""

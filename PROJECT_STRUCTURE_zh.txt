@@ -1,0 +1,134 @@
+SoloMic 文件夹说明
+==================
+
+如果你在资源管理器里看不到 .venv、.venv311、.cache 这类文件夹，是因为它们以英文句点开头，Windows 有时会把它们当成隐藏/配置类目录。可以在资源管理器里打开“查看 -> 隐藏的项目”，也可以在命令行里运行 dir /a 查看。
+
+根目录文件
+----------
+main.py
+主程序入口。start_solomic.cmd 最终会调用它启动 SoloMic。
+
+recorder_main.py
+原始录音小工具入口。start_raw_recorder.cmd 会调用它。
+
+start_solomic.cmd
+推荐启动方式。它会优先使用 .venv311 里的 Python，这也是目前 DeepFilterNet 和声纹功能使用的环境。
+
+start_solomic_debug.cmd
+调试启动方式。打不开或闪退时用它，可以看到报错信息。
+
+start_raw_recorder.cmd
+启动原始录音小工具，用来保存未处理的麦克风音频。
+
+install_ai_deps.cmd
+安装可选 AI 依赖，包括 CUDA 版 PyTorch、SpeechBrain、Silero VAD。声纹隔离需要它。
+
+requirements.txt
+主程序基础依赖清单。
+
+requirements-ai.txt
+AI/声纹功能依赖清单，和基础依赖分开，避免把已经能运行的主程序环境弄乱。
+
+config.json
+本机 UI 设置和模型设置。可以删除，程序会自动重新生成默认配置。
+
+config.example.json
+公开仓库里的示例配置，不包含你的本机设备编号和音频路径。
+
+LICENSE
+开源许可证。当前使用 MIT License。
+
+NOTICE_THIRD_PARTY.md
+第三方依赖说明，尤其说明 DeepFilterNet 的二进制文件不会直接提交到仓库。
+
+OPEN_SOURCE_STATEMENT_zh.md
+正式开源声明和项目介绍，标明主要开源依赖出处、用途和许可证概况。
+
+README.md
+中英双语项目说明，适合快速了解当前功能。
+
+USAGE_zh.txt
+中文使用说明，重点解释 UI 每个区域和常见问题。
+
+NIGHTLY_REPORT_zh.txt
+本轮夜间开发报告，记录做了什么、测了什么、明天你该测什么。
+
+NEXT_STEPS_zh.txt
+下一轮迭代计划，按版本拆分后续要做的事情。
+
+PROJECT_STRUCTURE_zh.txt
+你正在看的文件，用来解释每个文件和文件夹的用途。
+
+主要文件夹
+----------
+app/
+主程序源码。
+
+app/audio/
+音频设备枚举、麦克风输入、监听输出、实时处理引擎、频谱图导出。
+
+app/config/
+配置数据结构，例如采样率、块大小、模型选择、声纹隔离参数。
+
+app/models/
+各种处理模型后端：直通、基础实时降噪、DeepFilterNet 实时、DeepFilterNet 质量优先、DeepFilterNet 文件模式。
+
+app/ui/
+主窗口 UI、实时波形图、实时频谱瀑布图。
+
+app/voiceprint/
+声纹隔离相关代码：声纹录入、profile 保存、SpeechBrain embedding、VAD、人声匹配和非目标压低。
+
+app/recorder/
+原始录音小工具源码。
+
+app/utils/
+通用工具代码，目前主要是日志辅助。
+
+tools/tse_lab/
+离线 Target Speaker Extraction 实验台。当前是脚手架，用来后续合成训练样本、训练小模型、评估分离效果。
+
+vendor/deepfilternet/
+DeepFilterNet 文件模式二进制的放置位置。公开仓库只保留说明文件，不提交 deep-filter.exe。
+
+recordings/
+程序处理后的音频输出目录。
+
+raw_recordings/
+原始录音保存目录。这里的音频不经过模型处理，适合做测试样本或训练素材。
+
+logs/
+日志、频谱对比图等调试输出。
+
+voice_profiles/
+你的本地声纹 profile。默认路径是 voice_profiles/default/，里面会有 reference.wav、embedding.npy、profile.json。
+
+backups/
+源码备份 zip。备份不包含 .venv、录音、大模型缓存和数据集。
+
+.venv311/
+Python 3.11 虚拟环境。当前主程序、DeepFilterNet、CUDA PyTorch、SpeechBrain 都主要使用它。
+
+.venv/
+早期或备用 Python 虚拟环境。当前推荐使用 .venv311，不建议手动改它。
+
+.tmp_pip/
+AI 依赖下载缓存，里面可能有 torch/torchaudio 的大 wheel 文件。确认环境稳定后可以删除以释放空间。
+
+.cache/
+模型缓存目录，例如 SpeechBrain ECAPA 声纹模型。
+
+__pycache__/
+Python 自动生成的字节码缓存，可以删除，程序会自动再生成。
+
+不要随便删除的目录
+----------------
+app、vendor、.venv311、config.json、voice_profiles。
+
+可以清理但建议先确认的目录
+------------------------
+logs、recordings、raw_recordings、.tmp_pip、__pycache__。
+
+超过 50GB 前必须暂停的目录
+-------------------------
+datasets、checkpoints、大型模型缓存、长期 raw_recordings。

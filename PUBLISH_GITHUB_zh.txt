@@ -1,0 +1,50 @@
+SoloMic GitHub 发布说明
+======================
+
+当前状态
+--------
+本地 Git 仓库已经初始化，首个开源提交已经完成。
+
+当前分支：
+main
+
+首个开源提交：
+a05a838 Initial open source release
+
+已经确认不会提交：
+1. .venv / .venv311 虚拟环境。
+2. .tmp_pip 下载缓存。
+3. config.json 本机配置。
+4. recordings / raw_recordings 录音文件。
+5. voice_profiles 声纹 profile。
+6. logs 日志。
+7. backups 备份。
+8. vendor/deepfilternet/deep-filter.exe 第三方二进制文件。
+
+还差什么
+--------
+本机没有安装 GitHub CLI：gh。
+
+没有 gh 时，Codex 无法替你完成 GitHub 登录、创建远程仓库和推送。
+
+下一步最短流程
+--------------
+1. 安装 GitHub CLI：
+   winget install --id GitHub.cli
+
+2. 登录 GitHub：
+   gh auth login
+
+3. 回到 SoloMic 文件夹，双击：
+   publish_to_github.cmd
+
+这个脚本会自动：
+1. 检查 gh 是否存在。
+2. 检查 gh 是否已经登录。
+3. 创建公开仓库 SoloMic。
+4. 添加 origin 远端。
+5. 推送 main 分支。
+
+如果你想让我继续
+----------------
+安装并登录 gh 后，告诉我“继续发布”，我会直接执行推送并把 GitHub 链接给你。

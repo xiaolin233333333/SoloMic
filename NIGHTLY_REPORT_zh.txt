@@ -1,0 +1,155 @@
+SoloMic 夜间工作报告
+===================
+
+日期：2026-04-27 / 2026-04-28 夜间
+
+一、今晚完成了什么
+----------------
+1. 新增声纹隔离基础能力。
+   - 增加“声纹隔离”UI 区域。
+   - 增加“录入我的声纹（30秒）”按钮。
+   - 增加“加载声纹”按钮。
+   - 增加“启用声纹隔离”开关。
+   - 增加目标声纹匹配度显示。
+   - 增加输出增益显示。
+   - 增加高阈值、低阈值、非目标保留音量、平滑速度滑块。
+
+2. 新增声纹 profile 保存格式。
+   - 保存位置：voice_profiles/default/
+   - reference.wav：录入的目标声纹音频。
+   - embedding.npy：SpeechBrain ECAPA-TDNN 生成的 192 维声纹向量。
+   - profile.json：声纹 profile 元数据。
+
+3. 新增实时声纹匹配和第一代隔离逻辑。
+   - DeepFilterNet 质量优先模式仍然作为前置清理。
+   - 声纹隔离接在 DeepFilterNet 输出之后。
+   - 程序会低频率分析最近音频，不阻塞主音频输出。
+   - Silero VAD 先判断是否有人声。
+   - SpeechBrain ECAPA-TDNN 再计算当前人声和目标声纹的相似度。
+   - 匹配度高：保持输出。
+   - 匹配度低：按参数压低输出。
+   - 中间区域：平滑过渡，避免声音突然开关。
+
+4. 新增 AI 依赖安装方案。
+   - install_ai_deps.cmd 已改成稳定流程：
+     - 断点续传下载 CUDA torch wheel。
+     - 本地安装 torch / torchaudio CUDA wheel。
+     - 安装 SpeechBrain、Silero VAD、scipy。
+     - 最后检查 CUDA 是否可用。
+   - 不再强制使用清华源。
+
+5. 新增 TSE 离线实验台脚手架。
+   - tools/tse_lab/collect_voice.py：采集目标说话人干净语音。
+   - tools/tse_lab/make_mixtures.py：合成 mixture / target / reference 数据。
+   - tools/tse_lab/train_small_tse.py：小型 TSE 训练脚手架。
+   - tools/tse_lab/eval_tse.py：SI-SNR 评估入口。
+   - 当前没有开始训练，没有下载数据集。
+
+6. 做了源码备份。
+   - backups/ 目录中保存了源码 zip。
+   - 备份不包含 .venv、录音、数据集和模型缓存。
+
+二、今晚解决的问题
+----------------
+1. CUDA 版 PyTorch 安装慢。
+   - pip 直接安装多次超时。
+   - 改为 curl.exe 断点续传下载 2.4GB wheel。
+   - 本地 wheel 安装成功。
+
+2. SpeechBrain 版本兼容问题。
+   - speechbrain 1.1.0 与 torch 2.1.2 不兼容。
+   - 报错：torch.amp.custom_fwd 不存在。
+   - 已降级到 speechbrain 0.5.16。
+
+3. Hugging Face Hub 版本兼容问题。
+   - speechbrain 0.5.16 与 huggingface_hub 1.x 不兼容。
+   - 已固定 huggingface_hub==0.24.7。
+
+4. DeepFilterNet 依赖冲突。
+   - huggingface_hub 安装时把 packaging 升到 26.2。
+   - DeepFilterNet 要求 packaging<24。
+   - 已固定 packaging==23.2。
+
+三、当前验证结果
+--------------
+1. GPU 环境：
+   - torch：2.1.2+cu121
+   - CUDA：可用
+   - GPU：NVIDIA GeForce RTX 4070 SUPER
+   - 显存：约 12GB
+
+2. AI 依赖：
+   - SpeechBrain：0.5.16
+   - Silero VAD：5.1.2
+   - scipy：已安装
+   - pip check：No broken requirements found
+
+3. 功能验证：
+   - 主程序 py_compile 通过。
+   - UI 离屏初始化通过。
+   - DeepFilterNet 质量优先模式随机音频测试通过。
+   - SpeechBrain ECAPA embedding 测试通过。
+   - embedding shape：192
+   - embedding norm：1.0
+   - 同一段音频自相似度：约 1.0
+   - Silero VAD 静音测试通过。
+   - 声纹 profile 保存/加载测试通过。
+   - 声纹隔离增益压低逻辑测试通过。
+
+4. 存储占用：
+   - .tmp_pip：约 2.31GB
+   - .venv311：约 5.27GB
+   - voice_profiles：约 0GB
+   - datasets：未创建或为空
+   - checkpoints：未创建或为空
+   - 总体远低于 50GB 限制
+
+四、明天你需要测试什么
+--------------------
+1. 先启动程序。
+   - 双击 start_solomic.cmd。
+   - 不要先训练模型。
+
+2. 测试声纹录入。
+   - 选择你的真实麦克风。
+   - 点击“录入我的声纹（30秒）”。
+   - 用正常语速连续说话 30 秒。
+   - 录入完成后确认 UI 显示已录入 default profile。
+
+3. 测试声纹隔离。
+   - 模型选择 DeepFilterNet（质量优先）。
+   - 勾选“启用声纹隔离”。
+   - 点击开始处理。
+   - 你自己说话时，观察目标匹配度是否较高。
+   - 你不说话时，观察输出增益是否下降。
+   - 如果旁边有别人说话，观察输出是否被压低。
+
+4. 建议初始参数。
+   - 高阈值：65
+   - 低阈值：45
+   - 压低后音量：18
+   - 平滑速度：16
+   - 如果你的声音也被压低，把高阈值降到 55-60。
+   - 如果别人声音压不下去，把低阈值升到 50，或把压低后音量降到 10。
+
+五、明天不需要你做什么
+--------------------
+1. 不需要立刻找训练数据。
+2. 不需要立刻跑模型训练。
+3. 不需要下载大型数据集。
+4. 不需要让电脑满负载跑一整晚。
+
+六、后续建议
+----------
+1. 先用真实麦克风验证“声纹匹配 + 非目标压低”是否方向正确。
+2. 如果方向正确，再开始准备训练数据。
+3. 训练数据优先级：
+   - 你的干净语音：至少 30 分钟，最好 1-2 小时。
+   - 其他人语音：可以后续找公开数据集。
+   - 噪声：键盘、鼠标、风扇、房间声。
+4. 只有在离线 TSE 实验台跑出明显效果后，才把真正分离模型接进实时主程序。
+
+七、注意
+------
+今晚没有进行大规模训练，也没有超过 50GB 存储限制。
+当前声纹隔离是第一代“识别并压低非目标”的版本，还不是完整的“重叠说话分离模型”。
