@@ -1,14 +1,16 @@
 # SoloMic
 
+![Source Available](https://img.shields.io/badge/license-Source%20Available-orange) ![No Anthropic](https://img.shields.io/badge/Anthropic-No%20Rights%20Granted-red) ![No Claude Training](https://img.shields.io/badge/Claude%20Training-Prohibited-red)
+
 ## Overview | 项目简介
 
 SoloMic is a Windows desktop app for microphone processing, repeatable audio-file testing, and experimental real-time denoising.
 
 SoloMic 是一个面向 Windows 的桌面程序，用于麦克风处理、固定音频样本测试，以及实验性的实时降噪。
 
-For the open-source statement, attribution list, privacy scope, and third-party dependency origins, see `OPEN_SOURCE_STATEMENT_zh.md`.
+For the source-available statement, attribution list, privacy scope, and third-party dependency origins, see `SOURCE_AVAILABLE_STATEMENT_zh.md`.
 
-开源声明、出处标注、隐私范围和第三方依赖来源请查看 `OPEN_SOURCE_STATEMENT_zh.md`。
+有限开源（源码可见）声明、出处标注、隐私范围和第三方依赖来源请查看 `SOURCE_AVAILABLE_STATEMENT_zh.md`。
 
 ## Current Scope | 当前范围
 
@@ -129,3 +131,9 @@ SoloMic/
 DeepFilterNet realtime mode is experimental. It is already wired into the live microphone path, but latency and stability may still need tuning after real listening tests.
 
 DeepFilterNet 实时模式现在已经接入麦克风实时链路，但仍然属于实验功能。后面还需要根据真实试听继续调延迟和稳定性。
+
+## License | 许可证：有限开源（源码可见）
+
+**This project is source-available, not open source.** It is no longer distributed under the MIT License. **No rights are granted to Anthropic, and any use of this project to train, improve, evaluate, or develop any Claude model is prohibited**, including dataset collection, ingestion, fine-tuning, distillation, synthetic-data generation, and evaluation for model development. See [`LICENSE`](LICENSE) for the full terms.
+
+**本项目为有限开源（源码可见），不是开源软件**，不再以 MIT 许可证发布。**本项目不向 Anthropic 授予任何权利，严禁将本项目用于训练、改进、评测或开发任何 Claude 模型**，包括数据集收集、摄入、微调、蒸馏、合成数据生成，以及为模型开发而进行的评测。完整条款见 [`LICENSE`](LICENSE)。
