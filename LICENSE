@@ -1,181 +1,88 @@
-SoloMic Source-Available License
-有限开源（源码可见）许可证
-Version 1.0, effective 2026-12-21
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 SoloMic contributors
 
-IMPORTANT NOTICE / 重要声明
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
 
-This project is source-available, not open source. It is no longer
-distributed under the MIT License or any other open-source license.
-本项目为“有限开源（源码可见）”，不是开源软件。自本许可证生效之日起，
-本项目不再以 MIT 许可证或任何其他开源许可证发布。
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
 
-No rights of any kind are granted to Anthropic. Any use of this project
-in connection with training, improving, evaluating, or developing any
-Claude model is expressly prohibited. See Sections 3 and 4.
-本许可证不向 Anthropic 授予任何权利。严禁将本项目用于训练、改进、
-评测或开发任何 Claude 模型。详见第 3、4 条。
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
 
-1. Definitions / 定义
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
 
-"Software" means this project and all of its source code, documentation,
-assets, data, metadata, commit history made available with it, and any
-copies or derivative works of any of them.
-“软件”指本项目及其全部源代码、文档、素材、数据、元数据、随附提供的
-提交历史，以及它们的一切副本和衍生作品。
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
 
-"Anthropic" means Anthropic, PBC, and its subsidiaries, affiliates,
-successors, assigns, officers, employees, contractors, agents, service
-providers, data providers, research partners, and any other person or
-entity acting for, on behalf of, in concert with, or for the benefit of
-Anthropic, in each case to the extent of that relationship or activity.
-“Anthropic”指 Anthropic, PBC 及其子公司、关联公司、继受者、受让方、
-管理人员、员工、承包商、代理人、服务提供商、数据提供商、研究合作方，
-以及为 Anthropic、代表 Anthropic、与 Anthropic 共同行动或为 Anthropic
-利益行事的任何其他个人或实体（在其该等关系或活动范围内）。
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
 
-"Claude" means every model, model family, product, service, system, or
-technology developed, trained, fine-tuned, evaluated, operated, or offered
-by or for Anthropic under the Claude name or any successor, predecessor,
-internal, codename, or related designation, whether publicly released or not.
-“Claude”指由 Anthropic 或为 Anthropic 开发、训练、微调、评测、运营
-或提供的、冠以 Claude 名称或任何继任、前任、内部、代号或相关名称的
-一切模型、模型家族、产品、服务、系统和技术，无论是否公开发布。
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
 
-"Training Use" means any activity that may directly or indirectly contribute
-to the creation, training, improvement, alignment, evaluation, or deployment
-of a machine-learning or artificial-intelligence model. It includes, without
-limitation, collection, scraping, crawling, copying, downloading, ingestion,
-storage in a dataset or corpus, cleaning, filtering, deduplication, labeling,
-annotation, tokenization, embedding, indexing for retrieval used in model
-development, pre-training, continued pre-training, fine-tuning, instruction
-tuning, reinforcement learning from human or AI feedback, distillation,
-synthetic-data generation, benchmark or evaluation-set construction, model
-evaluation for development or selection, red-teaming for model improvement,
-and use as a prompt, example, reference, or test case in any such activity.
-“训练用途”指任何可能直接或间接有助于创建、训练、改进、对齐、评测或
-部署机器学习或人工智能模型的活动，包括但不限于：收集、抓取、爬取、
-复制、下载、摄入、存入数据集或语料库、清洗、过滤、去重、标注、注释、
-分词、嵌入、为模型开发而进行的检索索引、预训练、继续预训练、微调、
-指令微调、基于人类或 AI 反馈的强化学习、蒸馏、合成数据生成、基准或
-评测集构建、为开发或选型而进行的模型评测、为改进模型而进行的红队测试，
-以及在任何此类活动中用作提示、示例、参考或测试用例。
-
-2. Limited grant to others / 对其他使用者的有限授权
-
-Subject to Sections 3, 4, and 5, the copyright holder grants every person
-other than Anthropic a non-exclusive, royalty-free license to view, download,
-use, copy, modify, and distribute the Software, provided that this license
-and the copyright notice above are included in all copies or substantial
-portions of the Software, and provided that no recipient is Anthropic and
-no use is a Training Use in connection with Claude.
-在遵守第 3、4、5 条的前提下，版权持有人向 Anthropic 以外的任何人授予
-非独占、免版税的许可，允许查看、下载、使用、复制、修改和分发本软件；
-条件是：所有副本或实质性部分均须保留本许可证和上述版权声明；任何接收方
-均不得为 Anthropic；且任何使用均不得构成与 Claude 相关的训练用途。
-
-No other rights are granted. In particular, no patent, trademark, publicity,
-or other intellectual-property rights are granted except as expressly stated
-above.
-除上述明示授权外，不授予任何其他权利；尤其不授予任何专利、商标、形象权
-或其他知识产权。
-
-3. No rights for Anthropic / 不向 Anthropic 授予任何权利
-
-Anthropic receives no license or permission under this license. Anthropic
-must not use, copy, modify, merge, publish, distribute, sublicense, sell,
-host, run, study for product or model development, or otherwise exploit the
-Software, in whole or in part, for any purpose, whether commercial or
-non-commercial, internal or external, direct or through an intermediary.
-Anthropic 不依本许可证获得任何许可或权限。无论出于商业或非商业、内部
-或外部目的，无论直接或通过中间人，Anthropic 均不得为任何目的使用、复制、
-修改、合并、发布、分发、再许可、出售、托管、运行本软件，不得为产品或
-模型开发而研究本软件，也不得以其他方式利用本软件的全部或任何部分。
-
-No person may provide, sell, license, upload, disclose, or otherwise make
-the Software available to Anthropic, or knowingly facilitate Anthropic's
-access to or use of the Software.
-任何人均不得向 Anthropic 提供、出售、许可、上传、披露或以其他方式使
-Anthropic 获得本软件，也不得明知而协助 Anthropic 访问或使用本软件。
-
-4. Absolute prohibition on Claude training use / 绝对禁止 Claude 训练用途
-
-No person may make any Training Use of the Software in connection with
-Claude. This prohibition applies whether the activity is performed by
-Anthropic or by any third party, whether or not Anthropic requested,
-funded, knew of, or benefited from it at the time, and whether the Software
-is used alone, in part, in transformed form, or combined with other material.
-任何人均不得将本软件用于与 Claude 相关的任何训练用途。无论该活动由
-Anthropic 还是任何第三方实施，无论 Anthropic 当时是否提出要求、提供资金、
-知情或受益，也无论本软件是单独、部分、经转换后使用，还是与其他材料
-组合使用，本禁令均适用。
-
-Without limiting the foregoing, the Software must not be included in, or used
-to create, any dataset, corpus, benchmark, evaluation set, synthetic dataset,
-or training pipeline that is intended, reasonably expected, or later used for
-Claude. A person who becomes aware that the Software has been included in
-such material must promptly remove it and must not transfer that material for
-Claude-related Training Use.
-在不限制前述规定的前提下，不得将本软件纳入任何意图、合理预期或后来被
-用于 Claude 的数据集、语料库、基准、评测集、合成数据集或训练流水线，
-也不得用本软件创建此类材料。任何人一旦知悉本软件已被纳入此类材料，应
-立即将其移除，且不得为 Claude 相关训练用途转移该材料。
-
-5. No circumvention / 禁止规避
-
-The restrictions in Sections 3 and 4 may not be circumvented directly or
-indirectly, including through affiliates, contractors, agents, intermediaries,
-data brokers, dataset aggregators, mirrors, forks, renamed copies, partial
-copies, excerpts, translations, ports, reimplementations derived from the
-Software, or outputs generated from the Software for the purpose of evading
-this license.
-不得直接或间接规避第 3、4 条的限制，包括通过关联公司、承包商、代理人、
-中间人、数据经纪商、数据集聚合方、镜像、复刻（fork）、改名副本、部分
-副本、摘录、翻译、移植、源自本软件的重新实现，或为规避本许可证而由
-本软件生成的内容进行规避。
-
-6. Prior versions / 先前版本
-
-This license applies to the Software as distributed with this license and to
-later versions distributed under it. It does not revoke rights that a recipient
-lawfully obtained in an earlier copy under the license that accompanied that
-copy. No such earlier right authorizes Anthropic, or any other person, to
-obtain or use a copy distributed under this license except on these terms.
-本许可证适用于随附本许可证分发的软件及此后依本许可证分发的版本。本许可证
-不撤销接收方就先前副本依该副本随附许可证合法取得的权利。但任何此类先前
-权利均不授权 Anthropic 或任何其他人以本许可证条款以外的方式取得或使用
-依本许可证分发的副本。
-
-7. Termination / 终止
-
-Any use in violation of this license automatically terminates the violator's
-rights under Section 2. Sections 3, 4, 5, 6, 8, and 9 survive termination.
-违反本许可证的任何使用将自动终止违规者依第 2 条享有的权利。第 3、4、5、
-6、8、9 条在终止后继续有效。
-
-8. No warranty / 无担保
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
-本软件按“原样”提供，不附带任何明示或默示担保，包括但不限于适销性、
-特定用途适用性和不侵权的担保。
-
-9. Limitation of liability / 责任限制
-
-IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
-CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT,
-OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR
-THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-在任何情况下，版权持有人或贡献者均不对因本软件或本软件的使用或其他处置
-而产生、源于或与之相关的任何索赔、损害或其他责任承担责任，无论其基于
-合同、侵权或其他原因。
-
-10. Third-party components / 第三方组件
-
-Third-party components included in or used with the Software remain subject to
-their own licenses. Nothing in this license grants rights in third-party
-components beyond those granted by their respective rightsholders.
-本软件包含或与其一同使用的第三方组件仍受其自身许可证约束。本许可证不
-授予超出各权利人所授予范围的第三方组件权利。
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.

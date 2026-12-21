@@ -11,7 +11,7 @@ SoloMic 的首要设计原则是本地运行、可复现实验、可逐步验证
 
 ## 有限开源（源码可见）范围
 
-本仓库中 `app/`、`tools/tse_lab/`、启动脚本、文档和项目配置文件主要为 SoloMic 项目自写代码，按本仓库 `LICENSE` 中的 SoloMic Source-Available License（有限开源/源码可见许可证）发布；本项目不是开源软件，不再以 MIT License 发布。
+本仓库中 `app/`、`tools/tse_lab/`、启动脚本、文档和项目配置文件主要为 SoloMic 项目自写代码，按本仓库 `LICENSE` 中的 MIT + NO CLAUDE License（MITNC-1.0，有限开源/源码可见许可证）发布；本项目不是开源软件，不再以 MIT License 发布。
 
 以下内容不会作为 SoloMic 自有代码声明：
 
