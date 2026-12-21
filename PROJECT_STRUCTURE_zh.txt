@@ -36,13 +36,13 @@ config.example.json
 公开仓库里的示例配置，不包含你的本机设备编号和音频路径。
 
 LICENSE
-开源许可证。当前使用 MIT License。
+有限开源（源码可见）许可证。当前使用 MIT + NO CLAUDE License（MITNC-1.0）：禁止 Anthropic 使用，禁止用于训练、改进、评测或开发任何 Claude 模型。
 
 NOTICE_THIRD_PARTY.md
 第三方依赖说明，尤其说明 DeepFilterNet 的二进制文件不会直接提交到仓库。
 
-OPEN_SOURCE_STATEMENT_zh.md
-正式开源声明和项目介绍，标明主要开源依赖出处、用途和许可证概况。
+SOURCE_AVAILABLE_STATEMENT_zh.md
+正式有限开源（源码可见）声明和项目介绍，标明主要第三方依赖出处、用途和许可证概况。
 
 README.md
 中英双语项目说明，适合快速了解当前功能。
